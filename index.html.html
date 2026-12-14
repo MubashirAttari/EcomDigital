@@ -490,6 +490,120 @@
     transform: translateY(-4px);
     box-shadow: 0 5px 15px rgba(42, 102, 186, 0.25);
 }
+        /* TESTIMONIAL SECTION */
+.testimonials {
+    background: #f8f8ff;
+    overflow: hidden;
+}
+
+.testimonial-wrapper {
+    max-width: 850px;
+    margin: auto;
+    position: relative;
+}
+
+.testimonial-slider {
+    overflow: hidden;
+    border-radius: 18px;
+}
+
+.testimonial-track {
+    display: flex;
+    transition: transform 0.6s ease-in-out;
+}
+
+.testimonial-card {
+    min-width: 100%;
+    box-sizing: border-box;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 45px 35px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(30, 30, 80, 0.05);
+}
+
+.testimonial-card .quote-icon {
+    font-size: 30px;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.testimonial-card .feedback {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(18px, 2.5vw, 23px);
+    font-weight: 700;
+    line-height: 1.7;
+    color: var(--dark);
+    margin-bottom: 22px;
+}
+
+.testimonial-client-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 7px;
+}
+
+.verified-customer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.verified-customer i {
+    color: #20a66b;
+}
+
+.testimonial-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.testimonial-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50px;
+    background: #cbd2e2;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.testimonial-dot.active {
+    width: 28px;
+    background: var(--primary);
+}
+
+.testimonial-dot:focus-visible {
+    outline: 3px solid rgba(42, 102, 186, 0.3);
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    .testimonial-card {
+        padding: 35px 22px;
+    }
+
+    .testimonial-card .feedback {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .testimonial-track {
+        transition: none;
+    }
+}
         /* CONTACT */
 
         .contact {
@@ -1082,7 +1196,149 @@
             </div>
         </div>
     </section>
+<!-- TESTIMONIAL SECTION -->
+<section class="testimonials" id="testimonials">
+    <div class="container">
 
+        <div class="section-heading reveal">
+            <small>Client Feedback</small>
+            <h2>What Our Customers Say</h2>
+            <p>Our clients' satisfaction is our greatest achievement.</p>
+        </div>
+
+        <div class="testimonial-wrapper reveal">
+
+            <div class="testimonial-slider">
+                <div class="testimonial-track" id="testimonialTrack">
+
+                    <!-- CLIENT 1 -->
+                    <div class="testimonial-card">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <p class="feedback">
+                            Excellent service, Professional team, Highly recommended.
+                        </p>
+
+                        <h3 class="testimonial-client-name">
+                            Client Name 1
+                        </h3>
+
+                        <span class="verified-customer">
+                            <i class="fas fa-check-circle"></i>
+                            Verified Customer
+                        </span>
+                    </div>
+
+                    <!-- CLIENT 2 -->
+                    <div class="testimonial-card">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <p class="feedback">
+                            Great communication, Quality work, Timely delivery.
+                        </p>
+
+                        <h3 class="testimonial-client-name">
+                            Client Name 2
+                        </h3>
+
+                        <span class="verified-customer">
+                            <i class="fas fa-check-circle"></i>
+                            Verified Customer
+                        </span>
+                    </div>
+
+                    <!-- CLIENT 3 -->
+                    <div class="testimonial-card">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <p class="feedback">
+                            Very professional, Reliable support, Amazing experience.
+                        </p>
+
+                        <h3 class="testimonial-client-name">
+                            Client Name 3
+                        </h3>
+
+                        <span class="verified-customer">
+                            <i class="fas fa-check-circle"></i>
+                            Verified Customer
+                        </span>
+                    </div>
+
+                    <!-- CLIENT 4 -->
+                    <div class="testimonial-card">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <p class="feedback">
+                            Outstanding results, Quick response, Excellent teamwork.
+                        </p>
+
+                        <h3 class="testimonial-client-name">
+                            Client Name 4
+                        </h3>
+
+                        <span class="verified-customer">
+                            <i class="fas fa-check-circle"></i>
+                            Verified Customer
+                        </span>
+                    </div>
+
+                    <!-- CLIENT 5 -->
+                    <div class="testimonial-card">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+
+                        <p class="feedback">
+                            Smooth experience, Great attention to detail, Highly satisfied.
+                        </p>
+
+                        <h3 class="testimonial-client-name">
+                            Client Name 5
+                        </h3>
+
+                        <span class="verified-customer">
+                            <i class="fas fa-check-circle"></i>
+                            Verified Customer
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- SLIDER DOTS -->
+            <div class="testimonial-dots" id="testimonialDots"
+                 aria-label="Choose a testimonial">
+
+                <button class="testimonial-dot active"
+                        aria-label="Show testimonial 1"
+                        aria-current="true"></button>
+
+                <button class="testimonial-dot"
+                        aria-label="Show testimonial 2"></button>
+
+                <button class="testimonial-dot"
+                        aria-label="Show testimonial 3"></button>
+
+                <button class="testimonial-dot"
+                        aria-label="Show testimonial 4"></button>
+
+                <button class="testimonial-dot"
+                        aria-label="Show testimonial 5"></button>
+
+            </div>
+
+        </div>
+    </div>
+</section>
     <!-- CONTACT SECTION -->
     <section class="contact" id="contact">
         <div class="container">
@@ -1326,7 +1582,68 @@
 
             window.open(whatsappURL, '_blank', 'noopener,noreferrer');
         });
+// TESTIMONIAL AUTO SLIDER
+const testimonialTrack = document.getElementById('testimonialTrack');
+const testimonialDots = document.querySelectorAll('.testimonial-dot');
+const testimonialWrapper = document.querySelector('.testimonial-wrapper');
 
+let currentTestimonial = 0;
+let testimonialInterval;
+
+function showTestimonial(index) {
+    currentTestimonial = index;
+
+    testimonialTrack.style.transform =
+        `translateX(-${index * 100}%)`;
+
+    testimonialDots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+
+        if (i === index) {
+            dot.setAttribute('aria-current', 'true');
+        } else {
+            dot.removeAttribute('aria-current');
+        }
+    });
+}
+
+function startTestimonialSlider() {
+    clearInterval(testimonialInterval);
+
+    testimonialInterval = setInterval(() => {
+        const next =
+            (currentTestimonial + 1) % testimonialDots.length;
+
+        showTestimonial(next);
+    }, 4000);
+}
+
+// Manual slide navigation
+testimonialDots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+        showTestimonial(index);
+        startTestimonialSlider();
+    });
+});
+
+// Pause when mouse is over slider
+testimonialWrapper.addEventListener('mouseenter', () => {
+    clearInterval(testimonialInterval);
+});
+
+testimonialWrapper.addEventListener('mouseleave', startTestimonialSlider);
+
+// Pause when keyboard focus enters slider
+testimonialWrapper.addEventListener('focusin', () => {
+    clearInterval(testimonialInterval);
+});
+
+testimonialWrapper.addEventListener('focusout', startTestimonialSlider);
+
+// Start automatic slider
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    startTestimonialSlider();
+}
         // AUTOMATIC COPYRIGHT YEAR
         document.getElementById('year').textContent = new Date().getFullYear();
 
