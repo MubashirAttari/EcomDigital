@@ -1574,18 +1574,15 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
 
     const recipient = "info.ecomdigitalonline@gmail.com";
 
-    const subject = encodeURIComponent("New Inquiry - Ecom Digital");
+const subject = encodeURIComponent("Service Inquiry – Ecom Digital");
 
-    const emailBody = encodeURIComponent(
-        `Hello Ecom Digital,\n\n` +
-        `I have received a new inquiry through your website.\n\n` +
-        `Name: ${name}\n` +
-        `Email: ${email}\n` +
-        `Service: ${service}\n\n` +
-        `Message:\n${message}\n\n` +
-        `Regards,\n${name}`
-    );
-
+const emailBody = encodeURIComponent(
+    `Hello Ecom Digital Team,\n\n` +
+    `I hope you are doing well.\n\n` +
+    `I'm interested in learning more about your ${service} services. Could you please share more details?\n\n` +
+    `Looking forward to your response.\n\n` +
+    `Best regards,\n${name}`
+);
     const mailtoLink = 
         `mailto:${recipient}?subject=${subject}&body=${emailBody}`;
 
