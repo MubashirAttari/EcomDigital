@@ -951,6 +951,52 @@
 .team-card:nth-child(2) .team-image img {
     object-position: center 5%;
 }
+        /* CONTACT FORM BUTTONS */
+.contact-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.contact-action-btn {
+    flex: 1;
+    padding: 14px 12px;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.whatsapp-btn {
+    background: #25D366;
+}
+
+.email-btn {
+    background: #e53935;
+}
+
+.contact-action-btn:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+.contact-action-btn i {
+    margin-right: 6px;
+}
+
+@media (max-width: 480px) {
+    .contact-buttons {
+        flex-direction: column;
+    }
+
+    .contact-action-btn {
+        width: 100%;
+    }
+}
+        
     </style>
 </head>
 
@@ -1417,9 +1463,17 @@
                         <textarea id="message" placeholder="Tell us about your project..." required></textarea>
                     </div>
 
-                    <button type="submit" class="btn">
-                        Send Message <i class="fas fa-paper-plane"></i>
-                    </button>
+                    <div class="contact-buttons">
+
+    <button type="button" id="sendWhatsApp" class="contact-action-btn whatsapp-btn">
+        <i class="fab fa-whatsapp"></i> Send WhatsApp
+    </button>
+
+    <button type="button" id="sendEmail" class="contact-action-btn email-btn">
+        <i class="fas fa-envelope"></i> Send Email
+    </button>
+
+</div>
                 </form>
 
             </div>
@@ -1563,30 +1617,73 @@
         });
 
      
-// CONTACT FORM - SEND MESSAGE THROUGH EMAIL
-document.getElementById('contactForm').addEventListener('submit', function(e) {
-    e.preventDefault();
+// CONTACT FORM - EMAIL AND WHATSAPP
 
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const service = document.getElementById('service').value;
-    const message = document.getElementById('message').value.trim();
+function getContactDetails() {
+
+    const form = document.getElementById('contactForm');
+
+    if (!form.reportValidity()) {
+        return null;
+    }
+
+    return {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        service: document.getElementById('service').value,
+        message: document.getElementById('message').value.trim()
+    };
+}
+
+
+// SEND THROUGH WHATSAPP
+document.getElementById('sendWhatsApp').addEventListener('click', function() {
+
+    const data = getContactDetails();
+
+    if (!data) return;
+
+    const whatsappMessage =
+        `Hello Ecom Digital Team,\n\n` +
+        `I would like to inquire about your services.\n\n` +
+        `Name: ${data.name}\n` +
+        `Email: ${data.email}\n` +
+        `Service: ${data.service}\n` +
+        `Message: ${data.message}`;
+
+    const whatsappURL =
+        `https://wa.me/923258577608?text=${encodeURIComponent(whatsappMessage)}`;
+
+    window.open(whatsappURL, '_blank', 'noopener,noreferrer');
+
+});
+
+
+// SEND THROUGH EMAIL
+document.getElementById('sendEmail').addEventListener('click', function() {
+
+    const data = getContactDetails();
+
+    if (!data) return;
 
     const recipient = "info.ecomdigitalonline@gmail.com";
 
-const subject = encodeURIComponent("Service Inquiry – Ecom Digital");
+    const subject = encodeURIComponent("Service Inquiry – Ecom Digital");
 
-const emailBody = encodeURIComponent(
-    `Hello Ecom Digital Team,\n\n` +
-    `I hope you are doing well.\n\n` +
-    `I'm interested in learning more about your ${service} services. Could you please share more details?\n\n` +
-    `Looking forward to your response.\n\n` +
-    `Best regards,\n${name}`
-);
-    const mailtoLink = 
+    const emailBody = encodeURIComponent(
+        `Hello,\n\n` +
+        `I would like to inquire about your services. Could you please provide further details?\n\n` +
+        `Service: ${data.service}\n` +
+        `Message: ${data.message}\n\n` +
+        `Best regards,\n${data.name}\n` +
+        `Email: ${data.email}`
+    );
+
+    const mailtoLink =
         `mailto:${recipient}?subject=${subject}&body=${emailBody}`;
 
     window.location.href = mailtoLink;
+
 });
 
 // TESTIMONIAL AUTO SLIDER
